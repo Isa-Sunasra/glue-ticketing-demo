@@ -10,5 +10,5 @@ glueContext = GlueContext(sc)
 spark = glueContext.spark_session
 
 df = spark.read.option("header", True).csv(args["input_path"])
-summary = df.groupBy("region").sum("total")
+summary = df.groupBy("region").sum("order_total")
 summary.write.mode("overwrite").parquet(args["output_path"])
